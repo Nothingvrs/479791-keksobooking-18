@@ -1,45 +1,21 @@
 'use strict';
 
+// Учебный сервер js.dump.academy больше не работает: объявления берутся
+// из js/data.js, отправка формы имитируется локально.
 (function () {
-  var TIMEOUT = 10000;
-  var STATUS_OK = 200;
-
-  var ServerUrl = {
-    GET: 'https://js.dump.academy/keksobooking/data',
-    SET: 'https://js.dump.academy/keksobooking'
-  };
   var errorButton;
   var errorBody;
 
-  var createXhr = function (method, url, onLoad, onError) {
-    var xhr = new XMLHttpRequest();
-    xhr.responseType = 'json';
-    xhr.timeout = TIMEOUT;
-
-    xhr.addEventListener('load', function () {
-      if (xhr.status === STATUS_OK) {
-        onLoad(xhr.response);
-      } else {
-        onError('Статус ответа: ' + xhr.status + '. Пожалуйста, перезагрузите страницу.');
-      }
-    });
-    xhr.addEventListener('error', function () {
-      onError('Произошла ошибка соединения');
-    });
-    xhr.addEventListener('timeout', function () {
-      onError('Запрос не успел выполниться за ' + xhr.timeout + 'мс');
-    });
-
-    xhr.open(method, url);
-    return xhr;
-  };
-
   var get = function (onLoad, onError) {
-    createXhr('GET', ServerUrl.GET, onLoad, onError).send();
+    if (window.data && window.data.ADS) {
+      onLoad(window.data.ADS);
+    } else {
+      onError('Не удалось загрузить объявления');
+    }
   };
 
-  var set = function (onLoad, onError, data) {
-    createXhr('POST', ServerUrl.SET, onLoad, onError).send(data);
+  var set = function (onLoad) {
+    onLoad();
   };
 
   var onError = function (errorMessage) {

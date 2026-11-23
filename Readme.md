@@ -1,52 +1,50 @@
-# Личный проект «Кексобукинг» [![Build status][travis-image]][travis-url]
+# Keksobooking — сервис объявлений о жилье
 
-* Студент: [Роман Верещагин](https://up.htmlacademy.ru/javascript/18/user/479791).
-* Наставник: `Алексей Хапов`.
+Карта с объявлениями о жилье: метки с аватарами, карточки объявлений, фильтры и форма подачи объявления с валидацией и загрузкой фотографий.
 
----
+**Демо:** <https://nothingvrs.github.io/479791-keksobooking-18/>
 
-_Не удаляйте и не обращайте внимание на файлы:_<br>
-_`.editorconfig`, `.eslintrc`, `.gitattributes`, `.gitignore`, `.travis.yml`, `package-lock.json`, `package.json`._
+![Карта с объявлениями](screenshots/keksobooking-demo.png)
 
----
+## Стек
 
-### Памятка
+- HTML5, CSS
+- Ванильный JS (ES5): модули в IIFE, работа с DOM, XHR-совместимый слой данных, FileReader, drag-and-drop главной метки
 
-#### 1. Зарегистрируйтесь на Гитхабе
+## Что реализовано
 
-Если у вас ещё нет аккаунта на [github.com](https://github.com/join), скорее зарегистрируйтесь.
+- Карта с метками объявлений (до 5) и карточкой объявления: тип жилья, цена, удобства, фото
+- Фильтры: тип жилья, цена, число комнат и гостей, удобства
+- Форма подачи объявления: валидация полей, синхронизация дат заезда/выезда, ограничения по комнатам/гостям
+- Загрузка аватара и фотографий жилья (FileReader), отправка формы, экраны успеха и ошибки
+- Перетаскивание главной метки с ограничениями по карте и подстановкой адреса из координат
 
-#### 2. Создайте форк
+## Данные
 
-Откройте репозиторий и нажмите кнопку «Fork» в правом верхнем углу. Репозиторий из Академии будет скопирован в ваш аккаунт.
+Учебный сервер `js.dump.academy` больше не работает, поэтому объявления хранятся локально в `js/data.js`, а отправка формы имитируется. Интерфейс `window.backend` (`get` / `set` / `mistaken`) сохранён — модулям карты и формы ничего не поменялось.
 
-<img width="769" alt="" src="https://user-images.githubusercontent.com/10909/35275195-078bb816-0050-11e8-8708-89266d2fae5d.png">
-
-Получится вот так:
-
-<img width="769" alt="" src="https://user-images.githubusercontent.com/10909/35275196-07baf78e-0050-11e8-9275-404a4b63efb1.png">
-
-#### 3. Клонируйте репозиторий на свой компьютер
-
-Будьте внимательны: нужно клонировать свой репозиторий (форк), а не репозиторий Академии. Также обратите внимание, что клонировать репозиторий нужно через SSH, а не через HTTPS. Нажмите зелёную кнопку в правой части экрана, чтобы скопировать SSH-адрес вашего репозитория:
-
-<img width="769" alt="" src="https://user-images.githubusercontent.com/10909/35275197-07d8e79e-0050-11e8-95c1-a30a433687d8.png">
-
-Клонировать репозиторий можно так:
+## Структура
 
 ```
-git clone SSH-адрес_вашего_форка
+index.html     разметка и шаблоны (#pin, #card, #success, #error)
+js/
+  data.js      мок-объявления
+  backend.js   доступ к данным (локальный мок вместо API)
+  map.js       карта и главная метка
+  pin.js       метки объявлений
+  card.js      карточка объявления
+  filters.js   фильтры
+  form.js      форма и валидация
+  load-image.js загрузка изображений
+  utils.js     общие помощники
+css/, img/, fonts/
 ```
 
-Команда клонирует репозиторий на ваш компьютер и подготовит всё необходимое для старта работы.
+## Запуск
 
-#### 4. Начинайте обучение!
+Сайт статический — достаточно открыть `index.html` в браузере.
 
----
+## Учебный проект
 
-<a href="https://htmlacademy.ru/intensive/javascript"><img align="left" width="50" height="50" alt="HTML Academy" src="https://up.htmlacademy.ru/static/img/intensive/javascript/logo-for-github-2.png"></a>
-
-Репозиторий создан для обучения на интенсивном онлайн‑курсе «[Профессиональный JavaScript](https://htmlacademy.ru/intensive/javascript)», уровень 1 от [HTML Academy](https://htmlacademy.ru).
-
-[travis-image]: https://travis-ci.com/htmlacademy-javascript/479791-keksobooking-18.svg?branch=master
-[travis-url]: https://travis-ci.com/htmlacademy-javascript/479791-keksobooking-18
+Курс «[Профессиональный JavaScript](https://htmlacademy.ru/intensive/js)», уровень 1, HTML Academy.
+Автор: [Роман Верещагин](https://github.com/Nothingvrs).
